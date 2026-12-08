@@ -1,0 +1,217 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cargas simulador</title>
+
+    <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Cargas simulador</h1>
+        <p>Simulador de fuerzas y campos eléctricos</p>
+    </header>
+
+    <main>
+
+        <!-- Área de simulación -->
+
+        <div class="simulacion">
+
+            <canvas id="plano"></canvas>
+
+            <!-- Controles de zoom -->
+
+            <div class="controlesZoom">
+
+                <button id="alejar" title="Alejar">
+                    −
+                </button>
+
+                <span id="nivelZoom">100 %</span>
+
+                <button id="acercar" title="Acercar">
+                    +
+                </button>
+
+                <button id="restablecerZoom" title="Restablecer zoom">
+                    ↺
+                </button>
+
+            </div>
+
+            <!-- Leyenda de colores -->
+
+            <div id="leyendaPlano" class="leyendaPlano" hidden>
+
+                <h4>Leyenda</h4>
+
+                <div>
+                    <span style="color: #ef4444;">●</span>
+                    Carga positiva
+                </div>
+
+                <div>
+                    <span style="color: #0ea5e9;">●</span>
+                    Carga negativa
+                </div>
+
+                <div>
+                    <span style="color: #ffffff;">➝</span>
+                    Campo eléctrico
+                </div>
+
+                <div>
+                    <span style="color: #c084fc;">➝</span>
+                    Sensor eléctrico
+                </div>
+
+                <div>
+                    <span style="color: #4ade80;">➝</span>
+                    Fuerza individual
+                </div>
+
+                <div>
+                    <span style="color: #facc15;">➝</span>
+                    Fuerza resultante
+                </div>
+
+            </div>
+
+            <!-- Herramientas -->
+
+            <div class="herramientas">
+
+                <button id="positiva">
+                    <span class="rojo">+</span>
+                    Carga positiva
+                </button>
+
+                <button id="negativa">
+                    <span class="azul">−</span>
+                    Carga negativa
+                </button>
+
+                <button id="agregarSensor">
+                    <span class="morado">●</span>
+                    Sensor
+                </button>
+
+                <button id="abrirResultados">
+                    <span style="color: #4ade80;">▤</span>
+                    Resultados
+                </button>
+
+                <button id="reiniciar">
+                    Reiniciar
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- Panel de configuración -->
+
+        <aside class="panel">
+
+            <h2>Configuración</h2>
+
+            <label for="dimension">Dimensión:</label>
+
+            <select id="dimension">
+
+                <option value="2D">
+                    Dos dimensiones (2D)
+                </option>
+
+                <option value="1D">
+                    Una dimensión (1D)
+                </option>
+
+            </select>
+
+            <h3>Visualización</h3>
+
+            <label>
+                <input type="checkbox" id="campo" checked>
+                Campo eléctrico
+            </label>
+
+            <label>
+                <input type="checkbox" id="direccion">
+                Mostrar solo dirección
+            </label>
+
+            <label>
+                <input type="checkbox" id="cuadricula" checked>
+                Cuadrícula
+            </label>
+
+            <label>
+                <input type="checkbox" id="valores" checked>
+                Mostrar valores
+            </label>
+
+            <label>
+                <input type="checkbox" id="mostrarLeyenda">
+                Mostrar leyenda
+            </label>
+
+            <h3>Cargas eléctricas</h3>
+
+            <!-- Contador de cargas -->
+
+            <div id="contadorCargas">
+                Cargas: 0 / 50
+            </div>
+
+            <div class="barra">
+                <div id="progresoCargas"></div>
+            </div>
+
+            <div id="resumenCargas">
+                0 positivas | 0 negativas
+            </div>
+
+            <!-- Mensajes de validación -->
+
+            <p id="mensaje" aria-live="polite"></p>
+
+            <!-- Lista de cargas -->
+
+            <div id="listaCargas">
+                No hay cargas.
+            </div>
+
+            <!-- Sensores eléctricos -->
+
+            <h3>Sensores de campo eléctrico</h3>
+
+            <div id="contadorSensores">
+                Sensores: 0 / 10
+            </div>
+
+            <div id="listaSensores">
+                No hay sensores.
+            </div>
+
+        </aside>
+
+    </main>
+
+    <footer>
+        Mecánica y Electromagnetismo | ESCOM - IPN
+    </footer>
+
+    <!-- Archivos JavaScript -->
+
+    <script src="simulador.js"></script>
+    <script src="resultados.js"></script>
+
+</body>
+</html>
