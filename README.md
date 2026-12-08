@@ -1,5 +1,10 @@
 # Simulador web de cargas eléctricas
 
+## Acceso al simulador web
+
+[Ejecutar simulador de cargas eléctricas](https://uriel271.github.io/Simulador-mecanica/)
+
+El simulador puede utilizarse directamente desde el navegador, sin necesidad de descargar archivos ni instalar programas.
 ## Datos del proyecto
 
 - Institución: Instituto Politécnico Nacional
